@@ -16,7 +16,7 @@
 </head>
 
 <body>
-  <div class="sidebar">
+  <div class="sidebar" id="contact">
     <img src="img/jf_picture.png" alt="Javier Fañanás Anaya, Computer Science Engineer and AI Researcher" />
     <h2>Javier Fañanás Anaya</h2>
     <h4>Computer Science Engineer</h4>
@@ -34,20 +34,23 @@
       <p><i class="fas fa-map-marker-alt"></i> Zaragoza, Spain</p>
     </div>
 
-    <nav class="section-links">
-      <a href="#about">About me</a>
+    <nav class="section-links" aria-label="Page sections">
+      <a href="#about" aria-current="location">About Me</a>
       <a href="#education">Education</a>
       <a href="#experience">Experience</a>
       <a href="#works">Works</a>
     </nav>
   </div>
 
-  <nav class="mobile-menu">
-    <button class="mobile-menu-btn" aria-label="Toggle Menu">
-      <i class="fas fa-bars"></i>
+  <nav class="mobile-menu" aria-label="Page sections">
+    <button type="button" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu-links">
+      <span class="mobile-menu-label">Contact</span>
+      <span class="visually-hidden">navigation menu</span>
+      <i class="bi bi-list" aria-hidden="true"></i>
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
-    <ul class="mobile-menu-links">
-      <li><a href="#">Contact</a></li>
+    <ul class="mobile-menu-links" id="mobile-menu-links" inert>
+      <li><a href="#contact" aria-current="location">Contact</a></li>
       <li><a href="#about">About Me</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -224,7 +227,10 @@
             <div class="custom-card-content">
               <h4 id="researcher-title">Researcher</h4>
               <p class="custom-card-institution">University of Zaragoza</p>
-              <p class="custom-card-meta">September 2022 - Present · Zaragoza, Spain</p>
+              <p class="custom-card-meta">
+                September 2022 - Present
+                <span class="experience-card-location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Zaragoza, Spain</span>
+              </p>
               <ul class="custom-card-tags" role="list">
                 <li>Dynamical Systems Modeling</li>
                 <li>Artificial Intelligence</li>
@@ -250,7 +256,10 @@
             <div class="custom-card-content">
               <h4 id="internship-title">R&D Internship</h4>
               <p class="custom-card-institution">BSH Electrodomésticos España</p>
-              <p class="custom-card-meta">November 2021 - August 2022 · Zaragoza, Spain</p>
+              <p class="custom-card-meta">
+                November 2021 - August 2022
+                <span class="experience-card-location"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Zaragoza, Spain</span>
+              </p>
               <ul class="custom-card-tags" role="list">
                 <li>Artificial Intelligence</li>
                 <li>Computer Vision</li>
@@ -271,342 +280,486 @@
       </div>
 
       <h2>Academic Activities</h2>
-      <ul>
-        <li><h4>Peer Reviewer for Academic Journals and Conferences</h4></li>
-          <ul>
-            <li>European Conference on Artificial Intelligence (ECAI)</li>
-              <ul> 
-                <li> 2 papers reviewed (2025)</li>
-              </ul>
-            <li>Neural Computing and Applications</li> 
-              <ul> 
-                <li> 6 papers reviewed (2024-2026)</li>
-              </ul>
-            <li>Seventh Iberian Robotics Conference (ROBOT)</li>
-              <ul> 
-                <li> 1 paper reviewed (2024)</li>
-              </ul>
-            </ul>
-        <br>
-        <li><h4>Invited Talks & Outreach</h4></li>
-          <ul>
-            <li>"AI applied to cooking assistance" - XX BSH Research Group Meeting (2025) </li>
-            <li>"AI-based Digital Twins for mobile devices" - XVIII BSH Research Group Meeting (2023) </li>
-          </ul>
-      </ul>
+      <div class="academic-activities">
+        <div class="academic-activity-group">
+          <h3>
+            <i aria-hidden="true">
+              <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 14.5H3a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1h5l3.5 3.5v1.5M8 1.5v3a.5.5 0 0 0 .5.5h3" />
+                <circle cx="10.25" cy="10.25" r="2.75" />
+                <path d="m12.2 12.2 2.3 2.3" />
+              </svg>
+            </i>
+            Peer Reviewer
+          </h3>
+          <p class="academic-activity">
+            European Conference on Artificial Intelligence (ECAI)
+            <span class="academic-activity-meta">2 papers reviewed (2025)</span>
+          </p>
+          <p class="academic-activity">
+            Neural Computing and Applications
+            <span class="academic-activity-meta">6 papers reviewed (2024–2026)</span>
+          </p>
+          <p class="academic-activity">
+            Seventh Iberian Robotics Conference (ROBOT)
+            <span class="academic-activity-meta">1 paper reviewed (2024)</span>
+          </p>
+        </div>
+        <div class="academic-activity-group">
+          <h3><i class="bi bi-mic" aria-hidden="true"></i> Invited Talks Delivered</h3>
+          <p class="academic-activity">
+            "AI applied to cooking assistance"
+            <span class="academic-activity-meta">XX BSH Research Group Meeting (2025)</span>
+          </p>
+          <p class="academic-activity">
+            "AI-based Digital Twins for mobile devices"
+            <span class="academic-activity-meta">XVIII BSH Research Group Meeting (2023)</span>
+          </p>
+        </div>
+      </div>
 
-      <h2>Frameworks and Programming Languages</h2>
-      <div class="row frameworks-icons">
-        <div class="col-md-2 col-4 text-center">
-          <i class="fab fa-python fa-3x"></i>
-          <p>Python</p>
+      <h2>Core Technologies</h2>
+      <div class="technology-categories">
+        <div class="technology-category">
+          <h3>Programming Languages</h3>
+          <ul class="technology-tags" role="list">
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/python/python-original.svg"
+                alt="" loading="lazy">
+              Python
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/c/c-original.svg"
+                alt="" loading="lazy">
+              C
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/cplusplus/cplusplus-original.svg"
+                alt="" loading="lazy">
+              C++
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/csharp/csharp-original.svg"
+                alt="" loading="lazy">
+              C#
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/java/java-original.svg"
+                alt="" loading="lazy">
+              Java
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/javascript/javascript-original.svg"
+                alt="" loading="lazy">
+              JavaScript
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/typescript/typescript-original.svg"
+                alt="" loading="lazy">
+              TypeScript
+            </li>
+          </ul>
         </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="fas fa-code fa-3x"></i>
-          <p>C</p>
+        <div class="technology-category">
+          <h3>Artificial Intelligence</h3>
+          <ul class="technology-tags" role="list">
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/pytorch/pytorch-original.svg"
+                alt="" loading="lazy">
+              PyTorch
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/tensorflow/tensorflow-original.svg"
+                alt="" loading="lazy">
+              TensorFlow
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/keras/keras-original.svg"
+                alt="" loading="lazy">
+              Keras
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/opencv/opencv-original.svg"
+                alt="" loading="lazy">
+              OpenCV
+            </li>
+          </ul>
         </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="fas fa-code fa-3x"></i>
-          <p>C++</p>
+        <div class="technology-category">
+          <h3>Scientific Computing</h3>
+          <ul class="technology-tags" role="list">
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/matlab/matlab-original.svg"
+                alt="" loading="lazy">
+              MATLAB
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/numpy/numpy-original.svg"
+                alt="" loading="lazy">
+              NumPy
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://scipy.org/images/logo.svg"
+                alt="" loading="lazy">
+              SciPy
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/matplotlib/matplotlib-original.svg"
+                alt="" loading="lazy">
+              Matplotlib
+            </li>
+          </ul>
         </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="fas fa-code fa-3x"></i>
-          <p>C#</p>
+        <div class="technology-category">
+          <h3>Tools &amp; Environments</h3>
+          <ul class="technology-tags" role="list">
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/vscode/vscode-original.svg"
+                alt="" loading="lazy">
+              Visual Studio Code
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/git/git-original.svg"
+                alt="" loading="lazy">
+              Git
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://www.svgrepo.com/show/373523/conda.svg"
+                alt="" loading="lazy">
+              Conda
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/androidstudio/androidstudio-original.svg"
+                alt="" loading="lazy">
+              Android Studio
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo technology-logo-light"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/unity/unity-original.svg"
+                alt="" loading="lazy">
+              Unity
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo technology-logo-light"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/latex/latex-original.svg"
+                alt="" loading="lazy">
+              LaTeX
+            </li>
+          </ul>
         </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="fab fa-java fa-3x"></i>
-          <p>Java</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="fab fa-js fa-3x"></i>
-          <p>Javascript</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <img src="https://www.vectorlogo.zone/logos/tensorflow/tensorflow-icon.svg" 
-              alt="TensorFlow" class="img-fluid" style="max-height:40px;">
-          <p>TensorFlow</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Keras_logo.svg"
-              alt="Keras" class="img-fluid" style="max-height:40px;">
-          <p>Keras</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <img src="https://pytorch.org/assets/images/pytorch-logo.png"
-              alt="PyTorch" class="img-fluid" style="max-height:40px;">
-          <p>PyTorch</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-        <img src="https://www.svgrepo.com/show/373938/numpy.svg" 
-              alt="NumPy" class="img-fluid" style="max-height:40px;">
-          <p>NumPy</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/3/32/OpenCV_Logo_with_text_svg_version.svg"
-              alt="OpenCV" class="img-fluid" style="max-height:40px;">
-          <p>OpenCV</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <img src="https://www.svgrepo.com/show/373523/conda.svg" 
-              alt="Conda" class="img-fluid" style="max-height:40px;">
-          <p>Conda</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="fab fa-git-alt fa-3x"></i>
-          <p>Git</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="fab fa-unity fa-3x"></i>
-          <p>Unity</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="fab fa-android fa-3x"></i>
-          <p>Android Studio</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="fab fa-html5 fa-3x"></i>
-          <p>HTML</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="fab fa-css3-alt fa-3x"></i>
-          <p>CSS</p>
-        </div>
-        <div class="col-md-2 col-4 text-center">
-          <i class="bi bi-bootstrap fa-3x"></i>
-          <p>Bootstrap</p>
+        <div class="technology-category">
+          <h3>Web Development</h3>
+          <ul class="technology-tags" role="list">
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/html5/html5-original.svg"
+                alt="" loading="lazy">
+              HTML
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/css3/css3-original.svg"
+                alt="" loading="lazy">
+              CSS
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/bootstrap/bootstrap-original.svg"
+                alt="" loading="lazy">
+              Bootstrap
+            </li>
+            <li class="technology-tag">
+              <img class="technology-logo"
+                src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/react/react-original.svg"
+                alt="" loading="lazy">
+              React
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section id="works">
-    <h1>Works</h1>
-    
-    <h2>Journals</h2>
+      <h1>Works</h1>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/journal_1.png" alt="Dynamical System Simulation with Attention and Recurrent Neural Networks" class="img-fluid work-image">
-      </div>
-      <div class="col-md-8">
-        <h4>Dynamical System Simulation with Attention and Recurrent Neural Networks</h4>
-        <p>J. Fañanás-Anaya, G. López-Nicolás, and C. Sagüés<br /> 
-        Neural Computing and Applications, vol. 37, pp. 2711–2731, 2025<br />  
-        <strong>DOI:</strong> <a href="https://doi.org/10.1007/s00521-024-10732-y" target="_blank">10.1007/s00521-024-10732-y</a> <br />  
-        <a href="https://doi.org/10.1007/s00521-024-10732-y" target="_blank">Paper</a> | <a href="https://github.com/javierfa98/MA-LSTM-MLP" target="_blank">Code</a></p>
-      </div>
-    </div>
+      <h2>Journals</h2>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/journal_2.png" alt="Food Cooking Process Modeling with Neural Networks" class="img-fluid work-image">
-      </div>
-      <div class="col-md-8">
-        <h4>Food Cooking Process Modeling with Neural Networks</h4>
-        <p>J. Fañanás-Anaya, G. López-Nicolás, C. Sagüés, and S. Llorente<br /> 
-        IEEE Access, vol. 12, pp. 175866–175881, 2024<br />  
-        <strong>DOI:</strong> <a href="https://doi.org/10.1109/ACCESS.2024.3504724" target="_blank">10.1109/ACCESS.2024.3504724</a> <br />  
-        <a href="https://doi.org/10.1109/ACCESS.2024.3504724" target="_blank">Paper</a> | <a href="https://github.com/javierfa98/MA-LSTM-MLP" target="_blank">Code (Training Algorithm)</a></p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/journal_1.png" alt="Dynamical System Simulation with Attention and Recurrent Neural Networks" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Dynamical System Simulation with Attention and Recurrent Neural Networks</h3>
+          <p class="work-authors">J. Fañanás-Anaya, G. López-Nicolás, and C. Sagüés</p>
+          <p class="work-reference"><cite>Neural Computing and Applications</cite>, vol. 37, pp. 2711–2731, 2025</p>
+          <p class="work-doi"><strong>DOI:</strong> <a href="https://doi.org/10.1007/s00521-024-10732-y" target="_blank">10.1007/s00521-024-10732-y</a></p>
+          <div class="work-links">
+            <a class="work-link" href="https://doi.org/10.1007/s00521-024-10732-y" target="_blank">
+              <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Paper
+            </a>
+            <a class="work-link" href="https://github.com/javierfa98/MA-LSTM-MLP" target="_blank">
+              <i class="bi bi-github" aria-hidden="true"></i> Code
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <h2>Conferences</h2>
+      <article class="work-item">
+        <img src="img/journal_2.png" alt="Food Cooking Process Modeling with Neural Networks" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Food Cooking Process Modeling with Neural Networks</h3>
+          <p class="work-authors">J. Fañanás-Anaya, G. López-Nicolás, C. Sagüés, and S. Llorente</p>
+          <p class="work-reference"><cite>IEEE Access</cite>, vol. 12, pp. 175866–175881, 2024</p>
+          <p class="work-doi"><strong>DOI:</strong> <a href="https://doi.org/10.1109/ACCESS.2024.3504724" target="_blank">10.1109/ACCESS.2024.3504724</a></p>
+          <div class="work-links">
+            <a class="work-link" href="https://doi.org/10.1109/ACCESS.2024.3504724" target="_blank">
+              <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Paper
+            </a>
+            <a class="work-link" href="https://github.com/javierfa98/MA-LSTM-MLP" target="_blank">
+              <i class="bi bi-github" aria-hidden="true"></i> Code (Training Algorithm)
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/conference_2.png" alt="Autoregressive Physics-Informed Neural Networks for Modeling Dynamical Systems" class="img-fluid work-image">
-      </div>
-      <div class="col-md-8">
-        <h4>Autoregressive Physics-Informed Neural Networks for Modeling Dynamical Systems</h4>
-        <p>J. Fañanás-Anaya, G. López-Nicolás, and C. Sagüés <br /> 
-        Actas del II Simposio Conjunto de los Grupos Temáticos de CEA de Ingeniería de Control, de Modelado, Simulación y Optimización, y de Educación en Automática (SIME 2026), 2026<br />  
-        <strong>DOI:</strong> <a href="https://doi.org/10.26754/uz.979-13-88046-11-7" target="_blank">10.26754/uz.979-13-88046-11-7</a> <br />  
-        <a href="https://zaguan.unizar.es/record/170238/files/BOOK-2026-272.pdf#page=29" target="_blank">Extended Abstract</a></p>
-      </div>
-    </div>
+      <h2>Conferences</h2>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/conference_1.png" alt="Robot Modeling with Autoregressive Transformers" class="img-fluid work-image">
-      </div>
-      <div class="col-md-8">
-        <h4>Robot Modeling with Autoregressive Transformers</h4>
-        <p>J. Fañanás-Anaya, G. López-Nicolás, and C. Sagüés <br /> 
-        7th Iberian Robotics Conference (ROBOT), 2024<br />  
-        <strong>DOI:</strong> <a href="https://doi.org/10.1109/ROBOT61475.2024.10797406" target="_blank">10.1109/ROBOT61475.2024.10797406</a> <br />  
-        <a href="https://doi.org/10.1109/ROBOT61475.2024.10797406" target="_blank">Paper</a> | <a href="https://github.com/javierfa98/AR_Transformer" target="_blank">Code</a></p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/conference_2.png" alt="Autoregressive Physics-Informed Neural Networks for Modeling Dynamical Systems" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Autoregressive Physics-Informed Neural Networks for Modeling Dynamical Systems</h3>
+          <p class="work-authors">J. Fañanás-Anaya, G. López-Nicolás, and C. Sagüés</p>
+          <p class="work-reference"><cite>Actas del II Simposio Conjunto de los Grupos Temáticos de CEA de Ingeniería de Control, de Modelado, Simulación y Optimización, y de Educación en Automática (SIME 2026)</cite>, 2026</p>
+          <p class="work-doi"><strong>DOI:</strong> <a href="https://doi.org/10.26754/uz.979-13-88046-11-7" target="_blank">10.26754/uz.979-13-88046-11-7</a></p>
+          <div class="work-links">
+            <a class="work-link" href="https://zaguan.unizar.es/record/170238/files/BOOK-2026-272.pdf#page=29" target="_blank">
+              <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Extended Abstract
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/poster_1.png" alt="Virtual Data Generation with Kitchen Objects for Training Neural Networks" class="img-fluid work-image">
-      </div>
-      <div class="col-md-8">
-        <h4>Virtual Data Generation with Kitchen Objects for Training Neural Networks</h4>
-        <p>J. Fañanás-Anaya, G. López-Nicolás, and C. Sagüés <br /> 
-        Jornada de Jóvenes Investigadores del I3A, vol. 11, 2023 <br />  
-        <strong>DOI:</strong> <a href="https://doi.org/10.26754/jjii3a.20239459" target="_blank">10.26754/jjii3a.20239459</a> <br />  
-        <a href="https://papiro.unizar.es/ojs/index.php/jji3a/article/view/9049" target="_blank">Abstract (Spanish)</a> | <a href="https://papiro.unizar.es/ojs/index.php/jji3a/article/view/9459" target="_blank">Poster (Spanish)</a></p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/conference_1.png" alt="Robot Modeling with Autoregressive Transformers" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Robot Modeling with Autoregressive Transformers</h3>
+          <p class="work-authors">J. Fañanás-Anaya, G. López-Nicolás, and C. Sagüés</p>
+          <p class="work-reference"><cite>7th Iberian Robotics Conference (ROBOT)</cite>, 2024</p>
+          <p class="work-doi"><strong>DOI:</strong> <a href="https://doi.org/10.1109/ROBOT61475.2024.10797406" target="_blank">10.1109/ROBOT61475.2024.10797406</a></p>
+          <div class="work-links">
+            <a class="work-link" href="https://doi.org/10.1109/ROBOT61475.2024.10797406" target="_blank">
+              <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Paper
+            </a>
+            <a class="work-link" href="https://github.com/javierfa98/AR_Transformer" target="_blank">
+              <i class="bi bi-github" aria-hidden="true"></i> Code
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <h2>Theses</h2>
+      <article class="work-item">
+        <img src="img/poster_1.png" alt="Virtual Data Generation with Kitchen Objects for Training Neural Networks" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Virtual Data Generation with Kitchen Objects for Training Neural Networks</h3>
+          <p class="work-authors">J. Fañanás-Anaya, G. López-Nicolás, and C. Sagüés</p>
+          <p class="work-reference"><cite>Jornada de Jóvenes Investigadores del I3A</cite>, vol. 11, 2023</p>
+          <p class="work-doi"><strong>DOI:</strong> <a href="https://doi.org/10.26754/jjii3a.20239459" target="_blank">10.26754/jjii3a.20239459</a></p>
+          <div class="work-links">
+            <a class="work-link" href="https://papiro.unizar.es/ojs/index.php/jji3a/article/view/9049" target="_blank">
+              <i class="bi bi-file-earmark-text" aria-hidden="true"></i> Abstract (Spanish)
+            </a>
+            <a class="work-link" href="https://papiro.unizar.es/ojs/index.php/jji3a/article/view/9459" target="_blank">
+              <i class="bi bi-easel" aria-hidden="true"></i> Poster (Spanish)
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/tfm.png" alt="Master's Thesis: Mobile Application for Estimation of Food Parameters using Machine Learning" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Mobile Application for Estimation of Food Parameters using Machine Learning</h4>
-        <p>J. Fañanás-Anaya, G. López-Nicolás, and S. Llorente Gil <br /> 
-        Master's Degree in Computer Science Engineering, University of Zaragoza, 2022 <br />  
-        <a href="https://deposita.unizar.es/record/70698?ln=es" target="_blank">More info</a> <br />  
-        </p>
-      </div>
-    </div>
+      <h2>Theses</h2>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/tfg.png" alt="Bachelor's Thesis: Virtual Dataset Generation and Deep Learning with Neural Networks for Object Recognition" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Virtual Dataset Generation and Deep Learning with Neural Networks for Object Recognition</h4>
-        <p>J. Fañanás-Anaya, G. López-Nicolás, and S. Llorente Gil <br /> 
-        Bachelor's Degree in Computer Science Engineering, University of Zaragoza, 2020 <br />  
-        <a href="https://deposita.unizar.es/record/56684?ln=es" target="_blank">More info</a> <br />  
-        </p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/tfm.png" alt="Master's Thesis: Mobile Application for Estimation of Food Parameters using Machine Learning" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Mobile Application for Estimation of Food Parameters using Machine Learning</h3>
+          <p class="work-authors">J. Fañanás-Anaya, G. López-Nicolás, and S. Llorente Gil</p>
+          <p class="work-reference">Master's Degree in Computer Science Engineering, University of Zaragoza, 2022</p>
+          <div class="work-links">
+            <a class="work-link" href="https://deposita.unizar.es/record/70698?ln=es" target="_blank">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> More info
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <h2>Theses Supervision</h2>
+      <article class="work-item">
+        <img src="img/tfg.png" alt="Bachelor's Thesis: Virtual Dataset Generation and Deep Learning with Neural Networks for Object Recognition" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Virtual Dataset Generation and Deep Learning with Neural Networks for Object Recognition</h3>
+          <p class="work-authors">J. Fañanás-Anaya, G. López-Nicolás, and S. Llorente Gil</p>
+          <p class="work-reference">Bachelor's Degree in Computer Science Engineering, University of Zaragoza, 2020</p>
+          <div class="work-links">
+            <a class="work-link" href="https://deposita.unizar.es/record/56684?ln=es" target="_blank">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> More info
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/tfg_supervision_4.png" alt="Bachelor's Thesis Supervision: Virtual dataset generation for geometric estimation of food using neural networks" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Virtual dataset generation for geometric estimation of food using neural networks</h4>
-        <p>V. Martí Arribas, G. López-Nicolás, and J. Fañanás-Anaya <br /> 
-        Bachelor's Degree in Electronic Engineering, University of Zaragoza, 2025 <br />  
-        <a href="https://deposita.unizar.es/record/93025?ln=es" target="_blank">More info</a> <br />  
-        </p>
-      </div>
-    </div>
+      <h2>Theses Supervision</h2>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/tfg_supervision_3.png" alt="Bachelor's Thesis Supervision: Food parameter estimation using neural networks for mobile applications" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Food parameter estimation using neural networks for mobile applications</h4>
-        <p>I. Rafay Carrascosa, G. López-Nicolás, and J. Fañanás-Anaya <br /> 
-        Bachelor's Degree in Computer Science Engineering, University of Zaragoza, 2025 <br />  
-        <a href="https://deposita.unizar.es/record/92164?ln=es" target="_blank">More info</a> <br />  
-        </p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/tfg_supervision_4.png" alt="Bachelor's Thesis Supervision: Virtual dataset generation for geometric estimation of food using neural networks" class="work-image" width="1230" height="659">
+        <div class="work-content">
+          <h3>Virtual dataset generation for geometric estimation of food using neural networks</h3>
+          <p class="work-authors">V. Martí Arribas, G. López-Nicolás, and J. Fañanás-Anaya</p>
+          <p class="work-reference">Bachelor's Degree in Electronic Engineering, University of Zaragoza, 2025</p>
+          <div class="work-links">
+            <a class="work-link" href="https://deposita.unizar.es/record/93025?ln=es" target="_blank">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> More info
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/tfg_supervision_2.png" alt="Bachelor's Thesis Supervision: Detection, Classification, and Geometric Estimation of Food Items using Neural Networks" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Detection, Classification, and Geometric Estimation of Food Items using Neural Networks</h4>
-        <p>J. Alonso Martínez, G. López-Nicolás, and J. Fañanás-Anaya <br /> 
-        Bachelor's Degree in Industrial Engineering, University of Zaragoza, 2025 <br />  
-        <a href="https://deposita.unizar.es/record/90285?ln=es" target="_blank">More info</a> <br />  
-        </p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/tfg_supervision_3.png" alt="Bachelor's Thesis Supervision: Food parameter estimation using neural networks for mobile applications" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Food parameter estimation using neural networks for mobile applications</h3>
+          <p class="work-authors">I. Rafay Carrascosa, G. López-Nicolás, and J. Fañanás-Anaya</p>
+          <p class="work-reference">Bachelor's Degree in Computer Science Engineering, University of Zaragoza, 2025</p>
+          <div class="work-links">
+            <a class="work-link" href="https://deposita.unizar.es/record/92164?ln=es" target="_blank">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> More info
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/tfg_supervision_1.png" alt="Bachelor's Thesis Supervision: Photorealistic Food Cooking Prediction Using Neural Networks" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Photorealistic Food Cooking Prediction Using Neural Networks</h4>
-        <p>V. Lorenzo Costa, G. López-Nicolás, and J. Fañanás-Anaya <br /> 
-        Bachelor's Degree in Electronic Engineering, University of Zaragoza, 2024 <br />  
-        <a href="https://deposita.unizar.es/record/83347?ln=es" target="_blank">More info</a> <br />  
-        </p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/tfg_supervision_2.png" alt="Bachelor's Thesis Supervision: Detection, Classification, and Geometric Estimation of Food Items using Neural Networks" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Detection, Classification, and Geometric Estimation of Food Items using Neural Networks</h3>
+          <p class="work-authors">J. Alonso Martínez, G. López-Nicolás, and J. Fañanás-Anaya</p>
+          <p class="work-reference">Bachelor's Degree in Industrial Engineering, University of Zaragoza, 2025</p>
+          <div class="work-links">
+            <a class="work-link" href="https://deposita.unizar.es/record/90285?ln=es" target="_blank">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> More info
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/tfm_supervision_1.png" alt="Master's Thesis Supervision: Communication System Between Android and Induction Cooktop" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Communication System Between Android and Induction Cooktop</h4>
-        <p>I. Baigorri López, G. López-Nicolás, and J. Fañanás-Anaya <br /> 
-        Master's Degree in Industrial Engineering, University of Zaragoza, 2024 <br />  
-        <a href="https://deposita.unizar.es/record/85059?ln=es" target="_blank">More info</a> <br />  
-        </p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/tfg_supervision_1.png" alt="Bachelor's Thesis Supervision: Photorealistic Food Cooking Prediction Using Neural Networks" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Photorealistic Food Cooking Prediction Using Neural Networks</h3>
+          <p class="work-authors">V. Lorenzo Costa, G. López-Nicolás, and J. Fañanás-Anaya</p>
+          <p class="work-reference">Bachelor's Degree in Electronic Engineering, University of Zaragoza, 2024</p>
+          <div class="work-links">
+            <a class="work-link" href="https://deposita.unizar.es/record/83347?ln=es" target="_blank">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> More info
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <h2>Personal Projects</h2>
+      <article class="work-item">
+        <img src="img/tfm_supervision_1.png" alt="Master's Thesis Supervision: Communication System Between Android and Induction Cooktop" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Communication System Between Android and Induction Cooktop</h3>
+          <p class="work-authors">I. Baigorri López, G. López-Nicolás, and J. Fañanás-Anaya</p>
+          <p class="work-reference">Master's Degree in Industrial Engineering, University of Zaragoza, 2024</p>
+          <div class="work-links">
+            <a class="work-link" href="https://deposita.unizar.es/record/85059?ln=es" target="_blank">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> More info
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/project_2.png" alt="Personal Website" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Personal Website</h4>
-        <p> The website you are currently viewing. Project made with HTML, CSS, Javascript and Bootstrap. <br />  
-        <a href="https://github.com/javierfa98/javierfa98.github.io" target="_blank">Code</a> <br />  
-        </p>
-      </div>
-    </div>
+      <h2>Personal Projects</h2>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/project_5.png" alt="Examples of Physics-Informed Neural Networks (PINNs)" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Examples of Physics-Informed Neural Networks (PINNs)</h4>
-        <p> Examples of PINNs, implemented with PyTorch and DeepXDE. This project shows simple examples in which PINNs are applied, in order to understand the basics and provide a starting point for more complex applications. <br />  
-        <a href="https://github.com/javierfa98/PINNs-Examples" target="_blank">Code</a> <br />  
-        </p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/project_2.png" alt="Personal Website" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Personal Website</h3>
+          <p>The website you are currently viewing. Project made with HTML, CSS, Javascript and Bootstrap.</p>
+          <div class="work-links">
+            <a class="work-link" href="https://github.com/javierfa98/javierfa98.github.io" target="_blank">
+              <i class="bi bi-github" aria-hidden="true"></i> Code
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/project_3.png" alt="Double Pendulum Simulations for Neural Network Training" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Double Pendulum Simulations for Neural Network Training</h4>
-        <p> Python project to generate animations and datasets for training Neural Networks to simulate the chaotic system of the double pendulum and its variation the double pendulum on a cart. <br />  
-        <a href="https://github.com/javierfa98/Double-Pendulum-NN" target="_blank">Code</a> <br />  
-        </p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/project_5.png" alt="Examples of Physics-Informed Neural Networks (PINNs)" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Examples of Physics-Informed Neural Networks (PINNs)</h3>
+          <p>Examples of PINNs, implemented with PyTorch and DeepXDE. This project shows simple examples in which PINNs are applied, in order to understand the basics and provide a starting point for more complex applications.</p>
+          <div class="work-links">
+            <a class="work-link" href="https://github.com/javierfa98/PINNs-Examples" target="_blank">
+              <i class="bi bi-github" aria-hidden="true"></i> Code
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/project_1.png" alt="Street Fighter II" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Street Fighter II</h4>
-        <p> Partial recreation of the Street Fighter II videogame programmed in Java with two colleagues from the University. <br />  
-        <a href="https://github.com/javierfa98/Street_Fighter_II" target="_blank">Code</a> <br />  
-        </p>
-      </div>
-    </div>
-    </section>
+      <article class="work-item">
+        <img src="img/project_3.png" alt="Double Pendulum Simulations for Neural Network Training" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Double Pendulum Simulations for Neural Network Training</h3>
+          <p>Python project to generate animations and datasets for training Neural Networks to simulate the chaotic system of the double pendulum and its variation the double pendulum on a cart.</p>
+          <div class="work-links">
+            <a class="work-link" href="https://github.com/javierfa98/Double-Pendulum-NN" target="_blank">
+              <i class="bi bi-github" aria-hidden="true"></i> Code
+            </a>
+          </div>
+        </div>
+      </article>
 
-    <div class="row work-item">
-      <div class="col-md-4">
-        <img src="img/project_4.png" alt="Android Card Game" class="img-fluid work-image">
-      </div> 
-      <div class="col-md-8">
-        <h4>Android Card Game</h4>
-        <p> Card game with anecdotes of my group of friends. Project made to practice using Android Studio with Java. <br />  
-        <a href="https://github.com/javierfa98/Android-Card-Game" target="_blank">Code</a> <br />  
-        </p>
-      </div>
-    </div>
+      <article class="work-item">
+        <img src="img/project_1.png" alt="Street Fighter II" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Street Fighter II</h3>
+          <p>Partial recreation of the Street Fighter II videogame programmed in Java with two colleagues from the University.</p>
+          <div class="work-links">
+            <a class="work-link" href="https://github.com/javierfa98/Street_Fighter_II" target="_blank">
+              <i class="bi bi-github" aria-hidden="true"></i> Code
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="work-item">
+        <img src="img/project_4.png" alt="Android Card Game" class="work-image" width="1280" height="720">
+        <div class="work-content">
+          <h3>Android Card Game</h3>
+          <p>Card game with anecdotes of my group of friends. Project made to practice using Android Studio with Java.</p>
+          <div class="work-links">
+            <a class="work-link" href="https://github.com/javierfa98/Android-Card-Game" target="_blank">
+              <i class="bi bi-github" aria-hidden="true"></i> Code
+            </a>
+          </div>
+        </div>
+      </article>
     </section>
 
   </div>
@@ -614,8 +767,94 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
   
   <script>
-    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
-      document.querySelector('.mobile-menu-links').classList.toggle('show');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const mobileMenuButton = mobileMenu.querySelector('.mobile-menu-btn');
+    const mobileMenuLinks = document.getElementById('mobile-menu-links');
+    const mobileMenuLabel = mobileMenu.querySelector('.mobile-menu-label');
+    const mobileMenuIsOpen = () => mobileMenuButton.getAttribute('aria-expanded') === 'true';
+
+    function setMobileMenuOpen(open) {
+      mobileMenuButton.setAttribute('aria-expanded', String(open));
+      mobileMenuLinks.inert = !open;
+    }
+
+    mobileMenuButton.addEventListener('click', () => setMobileMenuOpen(!mobileMenuIsOpen()));
+    mobileMenuLinks.addEventListener('click', event => {
+      if (event.target.closest('a')) setMobileMenuOpen(false);
+    });
+
+    document.addEventListener('click', event => {
+      if (mobileMenuIsOpen() && !mobileMenu.contains(event.target)) setMobileMenuOpen(false);
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !mobileMenuIsOpen()) return;
+
+      event.preventDefault();
+      mobileMenuButton.focus({ preventScroll: true });
+      setMobileMenuOpen(false);
+    });
+
+    window.matchMedia('(max-width: 1050px)').addEventListener('change', event => {
+      if (!event.matches && mobileMenuIsOpen()) setMobileMenuOpen(false);
+    });
+
+    function setupScrollspy(navigation, onChange) {
+      const entries = [...navigation.querySelectorAll('a[href^="#"]')]
+        .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+        .filter(({ section }) => section);
+
+      if (!entries.length) return;
+
+      let activeIndex = entries.findIndex(({ link }) => link.getAttribute('aria-current') === 'location');
+      let pendingFrame = null;
+
+      function updateCurrentSection() {
+        pendingFrame = null;
+        if (!navigation.getClientRects().length) return;
+
+        const scroller = document.scrollingElement;
+        const { scrollTop, scrollHeight, clientHeight } = scroller;
+        let nextIndex = 0;
+
+        if (scrollTop > 0 && scrollTop + clientHeight >= scrollHeight - 2) {
+          nextIndex = entries.length - 1;
+        } else if (scrollTop > 0) {
+          // Use separate thresholds for entering and leaving a section near the activation line.
+          const boundaryMargin = 8;
+          const anchorOffset = parseFloat(getComputedStyle(scroller).scrollPaddingBlockStart);
+          const activationLine = anchorOffset
+            ? anchorOffset + boundaryMargin + 2
+            : Math.min(120, clientHeight * 0.2);
+          nextIndex = Math.max(0, entries.findLastIndex(({ section }, index) => {
+            const threshold = activationLine + (index <= activeIndex ? boundaryMargin : -boundaryMargin);
+            return section.getBoundingClientRect().top <= threshold;
+          }));
+        }
+
+        if (nextIndex === activeIndex) return;
+
+        entries[activeIndex]?.link.removeAttribute('aria-current');
+        entries[nextIndex].link.setAttribute('aria-current', 'location');
+        activeIndex = nextIndex;
+        onChange?.(entries[nextIndex].link);
+      }
+
+      function scheduleUpdate() {
+        if (pendingFrame === null) pendingFrame = requestAnimationFrame(updateCurrentSection);
+      }
+
+      window.addEventListener('scroll', scheduleUpdate, { passive: true });
+      window.addEventListener('resize', scheduleUpdate);
+      window.addEventListener('pageshow', scheduleUpdate);
+      const layoutObserver = new ResizeObserver(scheduleUpdate);
+      entries.forEach(({ section }) => layoutObserver.observe(section));
+      scheduleUpdate();
+    }
+
+    setupScrollspy(document.querySelector('.section-links'));
+    setupScrollspy(mobileMenu, link => {
+      mobileMenuLabel.textContent = link.textContent;
     });
   </script>
 
