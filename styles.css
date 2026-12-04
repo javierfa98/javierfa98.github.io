@@ -35,7 +35,7 @@ body {
   margin-bottom: 15px;
 }
 
-.sidebar h4 {
+.sidebar .profile-role {
   margin-bottom: 15px;
 }
 
@@ -240,7 +240,7 @@ body {
   }
 }
 
-h1, h2 {
+.sidebar h1, h2 {
   color: #f1f1f1;  
 }
 
@@ -257,7 +257,7 @@ section {
   margin-bottom: 40px;
 }
 
-.content section h1 {
+.content section > h2 {
   --heading-accent-width: 4px;
   position: relative;
   margin: 0 0 24px;
@@ -266,7 +266,7 @@ section {
   font-weight: 700;
 }
 
-.content section h1::before {
+.content section > h2::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -275,7 +275,7 @@ section {
   background-color: #64b5f6;
 }
 
-.content section h2 {
+.content section > h3 {
   margin: 28px 0 16px;
   color: #64b5f6;
   font-size: 24px;
@@ -369,7 +369,7 @@ li::marker {
 }
 
 .custom-card h4,
-.work-content h3 {
+.work-content h4 {
   color: #f1f1f1;
   font-size: 20px;
   font-weight: 600;
@@ -511,7 +511,7 @@ li::marker {
   gap: 0.625rem;
 }
 
-.academic-activity-group h3 {
+.academic-activity-group h4 {
   display: grid;
   grid-template-columns: var(--academic-activity-indent) minmax(0, 1fr);
   align-items: baseline;
@@ -521,12 +521,12 @@ li::marker {
   font-weight: 600;
 }
 
-.academic-activity-group h3 i {
+.academic-activity-group h4 i {
   color: #64b5f6;
   font-size: 1.125rem;
 }
 
-.academic-activity-group h3 i svg {
+.academic-activity-group h4 i svg {
   vertical-align: -0.125em;
 }
 
@@ -546,7 +546,7 @@ li::marker {
   gap: 1.5rem;
 }
 
-.technology-category h3 {
+.technology-category h4 {
   margin: 0 0 8px;
   color: #f1f1f1;
   font-size: 1.125rem;
@@ -618,7 +618,7 @@ li::marker {
   overflow-wrap: anywhere;
 }
 
-.work-content h3,
+.work-content h4,
 .work-content p {
   margin: 0;
 }
@@ -693,11 +693,11 @@ li::marker {
     padding: 10px max(20px, 2%);
   }
 
-  .content section h1 {
+  .content section > h2 {
     font-size: 28px;
   }
 
-  .content section h2 {
+  .content section > h3 {
     font-size: 21px;
   }
 
